@@ -64,6 +64,14 @@ export function useExerciseProgress(slug: string | null) {
   });
 }
 
+export function useExerciseHistory(exerciseId: number, enabled = true) {
+  return useQuery({
+    queryKey: ['exercise-history', exerciseId],
+    queryFn: () => progressApi.exerciseHistory(exerciseId),
+    enabled: enabled && exerciseId > 0,
+  });
+}
+
 export function usePrograms() {
   return useQuery({ queryKey: ['programs'], queryFn: programApi.list });
 }
@@ -82,6 +90,7 @@ function useInvalidateTrainingData() {
     void qc.invalidateQueries({ queryKey: ['workouts'] });
     void qc.invalidateQueries({ queryKey: ['tracked-exercises'] });
     void qc.invalidateQueries({ queryKey: ['exercise-progress'] });
+    void qc.invalidateQueries({ queryKey: ['exercise-history'] });
     if (workoutId !== undefined) {
       void qc.invalidateQueries({ queryKey: ['workout', workoutId] });
     }

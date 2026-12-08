@@ -24,6 +24,7 @@ func (pr *ProgressRouter) Register(r *mux.Router, auth *services.AuthService) {
 	sub.HandleFunc("", pr.handleOverview).Methods(http.MethodGet)
 	sub.HandleFunc("/dashboard", pr.handleDashboard).Methods(http.MethodGet)
 	sub.HandleFunc("/exercises", pr.handleTracked).Methods(http.MethodGet)
+	sub.HandleFunc("/exercise/{id}/history", pr.handleExerciseHistory).Methods(http.MethodGet)
 	sub.HandleFunc("/exercise/{slug}", pr.handleExercise).Methods(http.MethodGet)
 }
 
@@ -73,4 +74,19 @@ func (pr *ProgressRouter) handleExercise(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	writeJSON(w, http.StatusOK, p)
+}
+
+func (pr *ProgressRouter) handleExerciseHistory(w http.ResponseWriter, r *http.Request) {
+	id, err := decodeID(r, "id")
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "invalid_id", "id must be a positive integer")
+		return
+	}
+
+	history, err := pr.progress.ExerciseHistory(r.Context(), middleware.UserID(r), id)
+	if err != nil {
+		writeServiceError(w, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, history)
 }

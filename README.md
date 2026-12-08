@@ -141,6 +141,7 @@ All routes except `/api/auth/register` and `/api/auth/login` require `Authorizat
 | GET | `/api/progress` | Headline aggregates |
 | GET | `/api/progress/exercises` | Exercises with training history |
 | GET | `/api/progress/exercise/:slug` | Full time series for one exercise |
+| GET | `/api/progress/exercise/:id/history` | Recent working sets for load suggestions |
 | GET | `/api/settings` | Your preferences |
 | PATCH | `/api/settings` | Update preferences (partial) |
 | GET | `/api/settings/formulas` | Selectable 1RM formulas |

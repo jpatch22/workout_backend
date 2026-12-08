@@ -37,6 +37,17 @@ type ExerciseProgress struct {
 	TrendPercent      float64         `json:"trendPercent"`
 }
 
+// ExerciseHistorySet is one working set from a prior workout, used to guide
+// load selection while logging a new session.
+type ExerciseHistorySet struct {
+	WorkoutID   int64     `json:"workoutId"`
+	WorkoutName string    `json:"workoutName"`
+	PerformedAt time.Time `json:"performedAt"`
+	Weight      float64   `json:"weight"`
+	Reps        int       `json:"reps"`
+	RPE         *float64  `json:"rpe,omitempty"`
+}
+
 // RecentExercise is one row of the dashboard's "recently trained" list.
 type RecentExercise struct {
 	ExerciseID   int64     `json:"exerciseId"`
@@ -145,6 +156,44 @@ func (p *Progress) ForExercise(ctx context.Context, userID int64, slug string, s
 	}
 
 	return out, nil
+}
+
+// ExerciseHistory returns recent working sets for an exercise owned by or
+// visible to the user. Warmups and other users' workouts are excluded.
+func (p *Progress) ExerciseHistory(ctx context.Context, userID, exerciseID int64, limit int) ([]ExerciseHistorySet, error) {
+	var visibleID int64
+	err := p.db.Pool.QueryRow(ctx, `
+		SELECT id FROM exercises
+		WHERE id = $1 AND (user_id IS NULL OR user_id = $2)`, exerciseID, userID).Scan(&visibleID)
+	if err != nil {
+		return nil, wrapNoRows(err, fmt.Errorf("find exercise %d: %w", exerciseID, err))
+	}
+
+	rows, err := p.db.Pool.Query(ctx, `
+		SELECT w.id, w.name, w.performed_at, s.weight, s.reps, s.rpe
+		FROM sets s
+		JOIN workout_exercises we ON we.id = s.workout_exercise_id
+		JOIN workouts w ON w.id = we.workout_id
+		WHERE we.exercise_id = $1 AND w.user_id = $2 AND NOT s.is_warmup
+		ORDER BY w.performed_at DESC, s.id DESC
+		LIMIT $3`, exerciseID, userID, limit)
+	if err != nil {
+		return nil, fmt.Errorf("exercise history: %w", err)
+	}
+	defer rows.Close()
+
+	history := make([]ExerciseHistorySet, 0)
+	for rows.Next() {
+		var set ExerciseHistorySet
+		if err := rows.Scan(&set.WorkoutID, &set.WorkoutName, &set.PerformedAt, &set.Weight, &set.Reps, &set.RPE); err != nil {
+			return nil, fmt.Errorf("scan exercise history: %w", err)
+		}
+		history = append(history, set)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("iterate exercise history: %w", err)
+	}
+	return history, nil
 }
 
 // ListTracked returns every exercise the user has actually trained, with their

@@ -104,6 +104,15 @@ export interface ExerciseProgress {
   trendPercent: number;
 }
 
+export interface ExerciseHistorySet {
+  workoutId: number;
+  workoutName: string;
+  performedAt: string;
+  weight: number;
+  reps: number;
+  rpe?: number;
+}
+
 export interface TrackedExercise {
   exerciseId: number;
   name: string;
