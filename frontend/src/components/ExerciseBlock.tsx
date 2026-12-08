@@ -184,7 +184,7 @@ export function ExerciseBlock({
                   step={1}
                   value={targetReps}
                   onChange={(event) => setTargetReps(event.target.value)}
-                  className="rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm tabular-nums text-slate-100"
+            className="min-h-11 rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-base tabular-nums text-slate-100 sm:text-sm"
                 />
               </label>
               <label className="flex flex-col gap-1 text-xs text-slate-400">
@@ -197,7 +197,7 @@ export function ExerciseBlock({
                   step={0.5}
                   value={targetRpe}
                   onChange={(event) => setTargetRpe(event.target.value)}
-                  className="rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm tabular-nums text-slate-100"
+                  className="min-h-11 rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-base tabular-nums text-slate-100 sm:text-sm"
                 />
               </label>
             </div>
@@ -251,8 +251,10 @@ export function ExerciseBlock({
 
       <div
         className={[
-          'grid items-center gap-2 border-y border-slate-800/70 px-3 py-1.5',
-          showRPE ? 'grid-cols-[1.5rem_1fr_1fr_3.5rem_auto]' : 'grid-cols-[1.5rem_1fr_1fr_auto]',
+          'grid grid-cols-[1.5rem_minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2 border-y border-slate-800/70 px-3 py-1.5',
+          showRPE
+            ? 'sm:grid-cols-[1.5rem_1fr_1fr_3.5rem_auto]'
+            : 'sm:grid-cols-[1.5rem_1fr_1fr_auto]',
         ].join(' ')}
       >
         <span />
@@ -260,7 +262,7 @@ export function ExerciseBlock({
         <span className="text-xs font-medium uppercase tracking-wide text-slate-500">Reps</span>
         {showRPE && (
           <span
-            className="text-xs font-medium uppercase tracking-wide text-slate-500"
+            className="hidden text-xs font-medium uppercase tracking-wide text-slate-500 sm:inline"
             title="Rate of perceived exertion, 1-10"
           >
             RPE
@@ -287,7 +289,7 @@ export function ExerciseBlock({
             aria-label="New set weight"
             inputMode="decimal"
             placeholder={last ? formatWeight(last.weight) : 'Weight'}
-            className="rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm tabular-nums text-slate-100 placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none"
+            className="min-h-11 rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-base tabular-nums text-slate-100 placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none sm:text-sm"
             value={weight}
             onChange={(e) => setWeight(e.target.value)}
           />
@@ -295,7 +297,7 @@ export function ExerciseBlock({
             aria-label="New set reps"
             inputMode="numeric"
             placeholder={last ? String(last.reps) : 'Reps'}
-            className="rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm tabular-nums text-slate-100 placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none"
+            className="min-h-11 rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-base tabular-nums text-slate-100 placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none sm:text-sm"
             value={reps}
             onChange={(e) => setReps(e.target.value)}
             onKeyDown={(e) => {
@@ -308,7 +310,7 @@ export function ExerciseBlock({
               inputMode="decimal"
               placeholder="RPE"
               title="1-10. Leave blank to assume a max effort."
-              className="rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm tabular-nums text-slate-100 placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none"
+              className="min-h-11 rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-base tabular-nums text-slate-100 placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none sm:text-sm"
               value={rpe}
               onChange={(e) => setRpe(e.target.value)}
               onKeyDown={(e) => {
@@ -320,12 +322,12 @@ export function ExerciseBlock({
         <input
           aria-label="New set notes"
           placeholder="Notes (optional)"
-          className="rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100 placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none"
+          className="min-h-11 rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-base text-slate-100 placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none sm:text-sm"
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
         />
         <div className="flex items-center gap-2">
-          <Button size="sm" onClick={quickAdd} disabled={logging}>
+          <Button size="sm" className="min-h-10" onClick={quickAdd} disabled={logging}>
             {logging ? 'Logging…' : 'Add set'}
           </Button>
           <label className="flex cursor-pointer items-center gap-1.5 text-xs text-slate-400">

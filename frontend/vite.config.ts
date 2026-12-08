@@ -8,9 +8,11 @@ export default defineConfig({
   server: {
     port: 5173,
   },
-  // Relative base so the built bundle works when served from a GitHub Pages
-  // project subpath (https://<user>.github.io/<repo>/) as well as from /.
-  base: './',
+  // GitHub Pages supplies its project path at build time. Local builds keep a
+  // relative base so they can still be previewed from a subdirectory.
+  base: process.env.VITE_BASE_PATH
+    ? `${process.env.VITE_BASE_PATH.replace(/\/$/, '')}/`
+    : './',
   build: {
     outDir: 'dist',
     sourcemap: true,

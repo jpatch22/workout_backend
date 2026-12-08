@@ -219,7 +219,9 @@ They are applied in order on startup and are idempotent, so restarting the serve
 
 **API (Render)** — build `go build -o server ./backend/cmd/server`, start `./server`. Set `APP_ENV=production`, a strong `JWT_SECRET`, `DATABASE_URL`, `ALLOWED_ORIGINS`, and `PORT`. On Supabase, use the pooled connection string and add `?sslmode=require`.
 
-**Frontend (GitHub Pages)** — `npm run build`, publish `frontend/dist`. Set `VITE_API_URL` to the deployed API. `base: './'` in the Vite config makes the bundle work from a project subpath. Because the app is client-routed, add a Pages "404 fallback" pointing at `index.html` so deep links resolve.
+**Frontend (GitHub Pages)** — push a change under `frontend/` to `main` (or run the Deploy frontend workflow) to publish `frontend/dist`. The workflow reads the Pages project path, builds assets and client routes for that path, and copies the app shell to `404.html` so deep links resolve. Set `VITE_API_URL` to the deployed API.
+
+The frontend is an installable web app. On iPhone, open the deployed HTTPS site in Safari, tap **Share → Add to Home Screen**, turn on **Open as Web App**, then tap **Add**. On Android, open the site in Chrome and choose **Install app** from the browser menu or install prompt. The service worker caches the static app shell for faster launches; workout data still requires the API connection and is never cached offline.
 
 **CORS** — `ALLOWED_ORIGINS` must list the deployed frontend origin. Only listed origins get an `Access-Control-Allow-Origin` header.
 

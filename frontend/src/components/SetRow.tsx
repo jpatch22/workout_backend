@@ -113,13 +113,13 @@ export function SetRow({ set, index, onSave, onDelete, saving }: Props) {
   const previewEst = w !== null && r !== null ? estimated1RM(w, r, formula, previewRPE) : 0;
 
   const gridCols = showRPE
-    ? 'grid-cols-[1.5rem_1fr_1fr_3.5rem_auto]'
-    : 'grid-cols-[1.5rem_1fr_1fr_auto]';
+    ? 'sm:grid-cols-[1.5rem_1fr_1fr_3.5rem_auto]'
+    : 'sm:grid-cols-[1.5rem_1fr_1fr_auto]';
 
   return (
     <div
       className={[
-        'grid items-center gap-2 border-t border-slate-800/70 px-3 py-2 first:border-t-0',
+        'grid grid-cols-[1.5rem_minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2 border-t border-slate-800/70 px-3 py-2 first:border-t-0',
         gridCols,
       ].join(' ')}
     >
@@ -129,7 +129,7 @@ export function SetRow({ set, index, onSave, onDelete, saving }: Props) {
         ref={weightRef}
         aria-label={`Set ${index + 1} weight`}
         inputMode="decimal"
-        className="w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm tabular-nums text-slate-100 focus:border-emerald-500 focus:outline-none"
+        className="min-h-11 w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-base tabular-nums text-slate-100 focus:border-emerald-500 focus:outline-none sm:min-h-0 sm:text-sm"
         value={weight}
         disabled={set.isWarmup}
         onChange={(e) => setWeight(e.target.value)}
@@ -141,7 +141,7 @@ export function SetRow({ set, index, onSave, onDelete, saving }: Props) {
         ref={repsRef}
         aria-label={`Set ${index + 1} reps`}
         inputMode="numeric"
-        className="w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm tabular-nums text-slate-100 focus:border-emerald-500 focus:outline-none"
+        className="min-h-11 w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-base tabular-nums text-slate-100 focus:border-emerald-500 focus:outline-none sm:min-h-0 sm:text-sm"
         value={reps}
         disabled={set.isWarmup}
         onChange={(e) => setReps(e.target.value)}
@@ -155,7 +155,7 @@ export function SetRow({ set, index, onSave, onDelete, saving }: Props) {
           inputMode="decimal"
           placeholder="—"
           title="RPE (1–10). Leave blank to assume a max effort."
-          className="w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm tabular-nums text-slate-100 placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none"
+          className="col-start-2 row-start-2 min-h-11 w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-base tabular-nums text-slate-100 placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none sm:col-auto sm:row-auto sm:min-h-0 sm:text-sm"
           value={rpe}
           disabled={set.isWarmup}
           onChange={(e) => setRpe(e.target.value)}
@@ -166,14 +166,17 @@ export function SetRow({ set, index, onSave, onDelete, saving }: Props) {
       <input
         aria-label={`Set ${index + 1} notes`}
         placeholder="Notes"
-        className="w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100 placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none"
+        className={[
+          'min-h-11 w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-base text-slate-100 placeholder:text-slate-600 focus:border-emerald-500 focus:outline-none sm:min-h-0 sm:text-sm',
+          showRPE ? 'col-start-3 col-span-2 row-start-2 sm:col-auto sm:row-auto' : 'col-start-2 col-span-2 row-start-2 sm:col-auto sm:row-auto',
+        ].join(' ')}
         value={notes}
         disabled={set.isWarmup}
         onChange={(e) => setNotes(e.target.value)}
         onBlur={commit}
       />
 
-      <div className="flex items-center gap-2">
+      <div className="col-start-4 row-start-1 flex items-center gap-2 sm:col-auto sm:row-auto">
         {set.isWarmup ? (
           <Badge tone="warmup">warmup</Badge>
         ) : (
@@ -188,7 +191,7 @@ export function SetRow({ set, index, onSave, onDelete, saving }: Props) {
         <button
           type="button"
           onClick={() => onDelete(set.id)}
-          className="rounded-md px-1.5 py-1 text-xs text-slate-600 transition-colors hover:bg-red-950/50 hover:text-red-400"
+          className="min-h-10 min-w-10 rounded-md px-2 py-1 text-xs text-slate-600 transition-colors hover:bg-red-950/50 hover:text-red-400"
           aria-label={`Delete set ${index + 1}`}
         >
           ×
