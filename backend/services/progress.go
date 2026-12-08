@@ -106,6 +106,20 @@ func (s *ProgressService) ExerciseProgress(ctx context.Context, userID int64, sl
 	return p, nil
 }
 
+// ExerciseHistory returns recent working sets for the user's own exercise
+// history, excluding warmups and sessions owned by other users.
+func (s *ProgressService) ExerciseHistory(ctx context.Context, userID, exerciseID int64) ([]tables.ExerciseHistorySet, error) {
+	if exerciseID <= 0 {
+		return nil, invalid("exerciseId", "must be a positive integer")
+	}
+
+	history, err := s.progress.ExerciseHistory(ctx, userID, exerciseID, 50)
+	if err != nil {
+		return nil, wrapTableErr(err, "exercise history")
+	}
+	return history, nil
+}
+
 // Estimated1RM is the Epley formula: weight * (1 + reps/30).
 //
 // It is defined once here and mirrored in the sets.PR SQL so both agree; the
